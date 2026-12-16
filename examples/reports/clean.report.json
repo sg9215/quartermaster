@@ -1,0 +1,29 @@
+{
+  "tool": "quartermaster",
+  "version": "1.0.0",
+  "archive": "fixtures/clean.zip",
+  "format": "zip",
+  "verdict": "CLEAR",
+  "risk": 0,
+  "limits": {
+    "ratio": 100,
+    "budget": 1073741824,
+    "max_entries": 100000,
+    "sniff_cap": 4096,
+    "sniff_budget": 8388608,
+    "sniff": true,
+    "max_plan": 40
+  },
+  "entries": {
+    "seen": 3,
+    "kinds": {
+      "file": 3
+    },
+    "declared_total": 62,
+    "stored_total": 68,
+    "unknown_total": false,
+    "enumeration_aborted": false
+  },
+  "findings": [],
+  "notes": []
+}

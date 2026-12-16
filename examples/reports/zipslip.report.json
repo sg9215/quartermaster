@@ -1,0 +1,60 @@
+{
+  "tool": "quartermaster",
+  "version": "1.0.0",
+  "archive": "fixtures/zipslip.zip",
+  "format": "zip",
+  "verdict": "REFUSE",
+  "risk": 88,
+  "limits": {
+    "ratio": 100,
+    "budget": 1073741824,
+    "max_entries": 100000,
+    "sniff_cap": 4096,
+    "sniff_budget": 8388608,
+    "sniff": true,
+    "max_plan": 40
+  },
+  "entries": {
+    "seen": 4,
+    "kinds": {
+      "file": 4
+    },
+    "declared_total": 631,
+    "stored_total": 51,
+    "unknown_total": false,
+    "enumeration_aborted": false
+  },
+  "findings": [
+    {
+      "code": "QM-003",
+      "slug": "path-escape",
+      "severity": "critical",
+      "entry": "../../../etc/cron.d/evil",
+      "evidence": "traversal above root: `../../../etc/cron.d/evil` -> `etc/cron.d/evil`"
+    },
+    {
+      "code": "QM-008",
+      "slug": "extension-spoof",
+      "severity": "high",
+      "entry": "invoice.pdf.exe",
+      "evidence": "double extension: real type .exe disguised under `invoice.pdf.exe`"
+    },
+    {
+      "code": "QM-008",
+      "slug": "extension-spoof",
+      "severity": "high",
+      "entry": "notes.txt",
+      "evidence": "sniffed magic says PE executable but extension says .txt"
+    },
+    {
+      "code": "QM-010",
+      "slug": "metadata-injection",
+      "severity": "high",
+      "entry": "(archive comment)",
+      "evidence": "name + comment/pax metadata: instruction-shaped text `(archive comment)` (data, not executed)"
+    }
+  ],
+  "notes": [
+    "archive comment present (88 chars)"
+  ]
+}

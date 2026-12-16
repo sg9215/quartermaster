@@ -1,0 +1,37 @@
+{
+  "tool": "quartermaster",
+  "version": "1.0.0",
+  "archive": "fixtures/dirty.gz",
+  "format": "gzip stream",
+  "verdict": "REFUSE",
+  "risk": 84,
+  "limits": {
+    "ratio": 100,
+    "budget": 1073741824,
+    "max_entries": 100000,
+    "sniff_cap": 4096,
+    "sniff_budget": 8388608,
+    "sniff": true,
+    "max_plan": 40
+  },
+  "entries": {
+    "seen": 1,
+    "kinds": {
+      "file": 1
+    },
+    "declared_total": 302,
+    "stored_total": 0,
+    "unknown_total": false,
+    "enumeration_aborted": false
+  },
+  "findings": [
+    {
+      "code": "QM-003",
+      "slug": "path-escape",
+      "severity": "critical",
+      "entry": "../../evil-output.log",
+      "evidence": "traversal above root: `../../evil-output.log` -> `evil-output.log`"
+    }
+  ],
+  "notes": []
+}

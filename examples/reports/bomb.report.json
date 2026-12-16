@@ -1,0 +1,44 @@
+{
+  "tool": "quartermaster",
+  "version": "1.0.0",
+  "archive": "fixtures/bomb.zip",
+  "format": "zip",
+  "verdict": "REFUSE",
+  "risk": 84,
+  "limits": {
+    "ratio": 100,
+    "budget": 1073741824,
+    "max_entries": 100000,
+    "sniff_cap": 4096,
+    "sniff_budget": 8388608,
+    "sniff": true,
+    "max_plan": 40
+  },
+  "entries": {
+    "seen": 2,
+    "kinds": {
+      "file": 2
+    },
+    "declared_total": 524312,
+    "stored_total": 551,
+    "unknown_total": false,
+    "enumeration_aborted": false
+  },
+  "findings": [
+    {
+      "code": "QM-001",
+      "slug": "bomb-ratio",
+      "severity": "critical",
+      "entry": "(aggregate)",
+      "evidence": "aggregate ratio 952:1 (512.0 KiB declared / 551 B stored)"
+    },
+    {
+      "code": "QM-001",
+      "slug": "bomb-ratio",
+      "severity": "critical",
+      "entry": "zeros.bin",
+      "evidence": "ratio 999:1 (512.0 KiB declared / 525 B stored)"
+    }
+  ],
+  "notes": []
+}

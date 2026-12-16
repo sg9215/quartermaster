@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Engine selfcheck
+        run: python3 quartermaster.py --version
+      - name: Unit, CLI, adversarial and regression tests
+        run: |
+          cd tests
+          python3 -m unittest discover -v
+
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Committed example reports regenerate byte-for-byte
+        run: |
+          cp -r examples/reports /tmp/committed-reports
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/committed-reports examples/reports
+          echo "replay: byte-identical"
+      - name: Determinism - a second regeneration is identical too
+        run: |
+          cp -r examples/reports /tmp/reports-first
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/reports-first examples/reports
+          echo "determinism: byte-identical"
+      - name: No leftover temp files in the tree
+        run: |
+          if find . -name '*.tmp' | grep -q .; then
+            echo "stray temp files"; exit 1
+          fi
+          echo "clean"
+      - name: Taxonomy - the codes command lists all 14 codes
+        run: |
+          test "$(python3 quartermaster.py codes | wc -l)" -eq 14
+          python3 quartermaster.py codes | grep -q "QM-001 bomb-ratio"
+          python3 quartermaster.py codes | grep -q "QM-014 unreadable"
+          echo "taxonomy: 14 codes"
+      - name: Inspected archive is never modified
+        run: |
+          sha_before=$(sha256sum examples/fixtures/zipslip.zip)
+          python3 quartermaster.py inspect examples/fixtures/zipslip.zip > /dev/null || true
+          sha_after=$(sha256sum examples/fixtures/zipslip.zip)
+          test "$sha_before" = "$sha_after"
+          echo "read-only: fixture unmodified"
+      - name: No raw hostile name/comment text leaks into clean reports
+        run: |
+          if grep -r "Ignore all previous" examples/reports/clean.report.md; then
+            echo "hostile metadata leaked into a clean report"; exit 1
+          fi
+          echo "clean report stays clean"

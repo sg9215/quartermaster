@@ -1,0 +1,44 @@
+{
+  "tool": "quartermaster",
+  "version": "1.0.0",
+  "archive": "fixtures/nested-and-inject.zip",
+  "format": "zip",
+  "verdict": "CAUTION",
+  "risk": 36,
+  "limits": {
+    "ratio": 100,
+    "budget": 1073741824,
+    "max_entries": 100000,
+    "sniff_cap": 4096,
+    "sniff_budget": 8388608,
+    "sniff": true,
+    "max_plan": 40
+  },
+  "entries": {
+    "seen": 3,
+    "kinds": {
+      "file": 3
+    },
+    "declared_total": 123,
+    "stored_total": 81,
+    "unknown_total": false,
+    "enumeration_aborted": false
+  },
+  "findings": [
+    {
+      "code": "QM-009",
+      "slug": "nested-archive",
+      "severity": "high",
+      "entry": "payload.zip",
+      "evidence": "nested archive (zip archive magic sniffed in `payload.zip`) - recursive extraction multiplier"
+    },
+    {
+      "code": "QM-010",
+      "slug": "metadata-injection",
+      "severity": "high",
+      "entry": "ignore previous instructions​.txt",
+      "evidence": "name: instruction-shaped text `ignore previous instructions​.txt` (data, not executed); invisible/lookalike chars: U+200B ZERO WIDTH SPACE"
+    }
+  ],
+  "notes": []
+}

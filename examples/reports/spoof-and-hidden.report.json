@@ -1,0 +1,51 @@
+{
+  "tool": "quartermaster",
+  "version": "1.0.0",
+  "archive": "fixtures/spoof-and-hidden.zip",
+  "format": "zip",
+  "verdict": "CAUTION",
+  "risk": 26,
+  "limits": {
+    "ratio": 100,
+    "budget": 1073741824,
+    "max_entries": 100000,
+    "sniff_cap": 4096,
+    "sniff_budget": 8388608,
+    "sniff": true,
+    "max_plan": 40
+  },
+  "entries": {
+    "seen": 4,
+    "kinds": {
+      "file": 4
+    },
+    "declared_total": 251,
+    "stored_total": 56,
+    "unknown_total": false,
+    "enumeration_aborted": false
+  },
+  "findings": [
+    {
+      "code": "QM-008",
+      "slug": "extension-spoof",
+      "severity": "high",
+      "entry": "photo.png",
+      "evidence": "sniffed magic says ELF executable but extension says .png"
+    },
+    {
+      "code": "QM-013",
+      "slug": "hidden-payload",
+      "severity": "low",
+      "entry": ".deploy.sh",
+      "evidence": "hidden payload: hidden executable dotfile"
+    },
+    {
+      "code": "QM-013",
+      "slug": "hidden-payload",
+      "severity": "low",
+      "entry": "__MACOSX/report.pdf",
+      "evidence": "hidden payload: __MACOSX/AppleDouble sidecar"
+    }
+  ],
+  "notes": []
+}
